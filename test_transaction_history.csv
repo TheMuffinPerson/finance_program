@@ -1,0 +1,8 @@
+date,name,business,account,budget,amount
+2025-07-29,xfer to init Disc,,mit-sa,,-1000.0
+2025-07-29,xfer to init Disc,,disc-sa,,1000.0
+2025-07-31,dividend,MITFCU,mit-sa,general,0.2
+2025-07-31,disc init amount,,mit-sa,,-1000.0
+2025-07-31,Tello PP payment,Tello,mit-ch,general,-7.23
+2025-07-31,interest,Discover,disc-sa,general,1.51
+2025-07-31,disc init amount,,disc-sa,,1000.0
