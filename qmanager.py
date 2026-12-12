@@ -72,6 +72,10 @@ class transaction:
             str(self.amount)
 
 
+class gui:
+    def __init__(self):
+        self.root = tk.Tk()
+        self.root.title("Q Manager")
 
 def loadTransactions(transactions_filepath):
     """Create list of transaction objects from filepath
@@ -87,10 +91,14 @@ def loadTransactions(transactions_filepath):
 
     transactions = []
     for row in dataframe.itertuples(index=False):
-        print(row)#debug
         transactions.append(transaction(row))
 
     return transactions
 
 
-print(loadTransactions("test_transaction_history.csv"))
+def initializations():
+    loadTransactions("test_transaction_history.csv")#debug - make this dynamic w/ presets
+    window = gui()
+    window.root.mainloop()
+
+initializations()
