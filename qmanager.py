@@ -11,17 +11,19 @@ Notes:
   - will need to add a new preset for old budgets/accounts?
 """
 
-import tkinter
+import tkinter as tk
 import pandas
 import datetime
 
 
-#amounts should always be stored as integers, not floats (more accurate)
-#essentially stores the amount in cents
-#need to display as dollars
+
 class amount:
     def __init__(self, amt, is_cents):
         """
+        amounts should always be stored as integers, not floats (more accurate)
+        essentially stores the amount in cents
+        need to display as dollars
+
         is_cents is bool: True means amt represents amount in cents (already int), 
           False means amt is amount in dollars (needs conversion to int)
         """
@@ -34,9 +36,10 @@ class amount:
         return string_amt[:-2] + string_amt[-2:]
 
 
-#each row of a csv is returned as a list of string elements
-#columns are, in order: date,name,business,account,budget,amount
 class transaction:
+    """each row of a csv is returned as a list of string elements
+        columns are, in order: date,name,business,account,budget,amount
+    """
     def __init__(self, row):#row is a list
         self.date = datetime.date(*(int(x) for x in row[0].split('-')))#stored as 8-digit str w/ hyphens in csv; convert to date object
         self.name = row[1]
@@ -71,6 +74,14 @@ class transaction:
 
 
 def loadTransactions(transactions_filepath):
+    """Create list of transaction objects from filepath
+
+    Args:
+        transactions_filepath (str): filepath to the transactions_history csv file
+
+    Returns:
+        list: of transaction objects, from the csv contents
+    """
     #open csv with pandas
     dataframe = pandas.read_csv(transactions_filepath, index_col=None)
 
