@@ -9,13 +9,21 @@ Add function for checking paycheck information, including hours & calculating ta
 Notes:
 - add check (when sorting? or init?) that all stored values are in a valid account/budget
   - will need to add a new preset for old budgets/accounts?
+- I could make an iterable transactions list object by implementing __iter()__ and __next()__
+  - this would contain transaction objects inside it
+  - not sure it'd be necessary?
+  - https://www.w3schools.com/python/python_iterators.asp
+
+
+***NEXT STEPS***
+- fix display of homepage - needs padding, figure out how to insert gaps between sections
+- also want to add tooltips to describe each function
 """
 
 import tkinter as tk
 import pandas
 import datetime
-
-
+from itertools import count
 
 class amount:
     def __init__(self, amt, is_cents):
@@ -75,7 +83,55 @@ class transaction:
 class gui:
     def __init__(self):
         self.root = tk.Tk()
+
+        #settings
         self.root.title("Q Manager")
+        #self.root.minsize(330, 120) #debug
+
+        #top-level frame
+        self.mainframe = tk.Frame(self.root)
+        self.mainframe.grid()
+        #self.root.bind("<Shift-Escape>", self.close_window) #debug
+
+        #build & display homepage
+        self.build_homepage()
+
+    def build_homepage(self):
+        #homepage
+        self.homeframe = tk.Frame(self.mainframe)
+        self.homeframe.grid()
+
+        #create iterator to automatically set the row
+        row = count()#from itertools package
+
+        #label
+        tk.Label(self.homeframe, text="Select mode:").grid(column=0, row=next(row))
+
+        #buttons
+        tk.Button(self.homeframe, text="Checkup").grid(column = 0, row = next(row))
+        #insert gap
+        tk.Button(self.homeframe, text="Add Transactions").grid(column = 0, row = next(row))
+        tk.Button(self.homeframe, text="Paycheck").grid(column = 0, row = next(row))
+        #insert gap
+        tk.Button(self.homeframe, text="History").grid(column = 0, row = next(row)) 
+        tk.Button(self.homeframe, text="Income").grid(column = 0, row = next(row))
+        #insert gap
+        tk.Button(self.homeframe, text="Check balances").grid(column = 0, row = next(row)) 
+        tk.Button(self.homeframe, text="Balance accounts").grid(column = 0, row = next(row))
+        #insert gap
+        tk.Button(self.homeframe, text="Options").grid(column = 0, row = next(row)) 
+
+
+    def home(self):
+        #show homepage
+        self.homeframe.grid()
+
+
+        #so it seems like you create the grid first, and then put it on the screen
+        #with qcal, I built all the grids at the start, then loaded the homepage
+        #I don't want to build the grids if I won't end up using them that session
+        #so I'll create methods for building each one, and for loading each one
+        #for loading, first check if it's built, then build if needed. Else just load
 
 def loadTransactions(transactions_filepath):
     """Create list of transaction objects from filepath
